@@ -169,14 +169,14 @@ export function Slider({
     </div>
   )
 }
-
-export function Page({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
+export function Page({ title, intro, actions, children }: { title: string; intro?: string; actions?: ReactNode; children: ReactNode }) {
   useTitle(title)
   return (
     <div className="space-y-7">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-[68ch]">
           <h1>{title}</h1>
+          {intro && <p className="mt-2">{intro}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </header>
